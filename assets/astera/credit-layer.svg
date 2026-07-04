@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Credit layer concept</title>
+  <desc id="desc">Synthetic assets becoming collateral-backed USDC credit.</desc>
+  <rect width="900" height="620" rx="34" fill="#edf5f7"/>
+  <g font-family="Inter, Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <circle cx="218" cy="310" r="112" fill="#ffffff" stroke="#c8d0d4" stroke-width="3"/>
+    <text x="218" y="300" font-size="34" fill="#111820">sRWA</text>
+    <text x="218" y="340" font-size="22" fill="#566574">exposure</text>
+    <path d="M344 310H556" stroke="#38dcb2" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 22"/>
+    <circle cx="682" cy="310" r="112" fill="#ffffff" stroke="#c8d0d4" stroke-width="3"/>
+    <text x="682" y="300" font-size="34" fill="#111820">USDC</text>
+    <text x="682" y="340" font-size="22" fill="#566574">liquidity</text>
+    <rect x="288" y="448" width="324" height="78" rx="24" fill="#e5f3ef" stroke="#39deb0" stroke-width="3"/>
+    <text x="450" y="498" font-size="28" fill="#111820">collateral vault</text>
+  </g>
+</svg>

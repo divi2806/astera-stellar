@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">astera protocol architecture</title>
+  <desc id="desc">Diagram of astera modules connected to Soroban smart contracts.</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0" stop-color="#2ecbf4"/>
+      <stop offset="1" stop-color="#38f0a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="850" rx="0" fill="#ffffff" stroke="#d9dee1" stroke-width="2"/>
+  <path d="M340 250C482 285 528 330 600 430C672 330 720 285 860 250" fill="none" stroke="url(#accent)" stroke-width="5" stroke-dasharray="12 18"/>
+  <path d="M340 610C482 575 528 530 600 430C672 530 720 575 860 610" fill="none" stroke="url(#accent)" stroke-width="5" stroke-dasharray="12 18"/>
+  <rect x="340" y="315" width="520" height="230" rx="42" fill="#e5f3ef" stroke="url(#accent)" stroke-width="4"/>
+  <circle cx="600" cy="430" r="13" fill="#09865f"/>
+  <text x="600" y="410" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="900" fill="#111820">Soroban</text>
+  <text x="600" y="474" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#566574">Smart contracts</text>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="70" y="92" width="370" height="158" rx="30" fill="#edf5f7" stroke="#c8d0d4" stroke-width="2"/>
+    <text x="255" y="166" font-size="44" font-weight="900" fill="#111820">Synthetic Engine</text>
+    <text x="255" y="215" font-size="28" font-weight="800" fill="#566574">Mint · burn · ratios</text>
+    <rect x="760" y="92" width="370" height="158" rx="30" fill="#edf5f7" stroke="#c8d0d4" stroke-width="2"/>
+    <text x="945" y="166" font-size="44" font-weight="900" fill="#111820">Oracle Layer</text>
+    <text x="945" y="215" font-size="28" font-weight="800" fill="#566574">Pyth price feeds</text>
+    <rect x="70" y="600" width="370" height="158" rx="30" fill="#edf5f7" stroke="#c8d0d4" stroke-width="2"/>
+    <text x="255" y="674" font-size="44" font-weight="900" fill="#111820">Credit Engine</text>
+    <text x="255" y="723" font-size="28" font-weight="800" fill="#566574">LTV · health · liquidations</text>
+    <rect x="760" y="600" width="370" height="158" rx="30" fill="#edf5f7" stroke="#c8d0d4" stroke-width="2"/>
+    <text x="945" y="674" font-size="44" font-weight="900" fill="#111820">Payment Layer</text>
+    <text x="945" y="723" font-size="28" font-weight="800" fill="#566574">USDC · x402</text>
+  </g>
+</svg>

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>astera — Credit for Synthetic Real-World Assets</title>
+		<meta
+			name="description"
+			content="astera lets users mint synthetic real-world assets, borrow USDC against them, and delegate bounded AI purchases through x402."
+		>
+		<script>
+		(function () {
+			try {
+				var t = localStorage.getItem("astera-theme");
+				if (!t) t = "light";
+				if (t === "dark") document.documentElement.classList.add("dark");
+			} catch (e) {}
+		})();
+		</script>
+		<link rel="stylesheet" href="styles.css">
+		<style>
+		.hero {
+			text-align: center;
+			padding-block: 1rem 0;
+		}
+		.hero .lead {
+			margin-top: 1.45rem;
+		}
+		.hero .hero-cta {
+			margin-top: 1.3rem;
+		}
+		.hero-img {
+			max-width: 760px;
+			margin: 1.8rem auto 0;
+		}
+		.feature-cards {
+			display: grid;
+			gap: 1.75rem;
+			grid-template-columns: 1fr;
+		}
+		@media (min-width: 768px) {
+			.feature-cards {
+				grid-template-columns: 1fr 1fr;
+			}
+		}
+		.feature-cards .card {
+			padding: 2rem;
+			display: flex;
+			flex-direction: column;
+			gap: 1.5rem;
+		}
+		.feature-cards .rounded-img {
+			aspect-ratio: 4 / 3;
+			background: var(--muted);
+		}
+		.feature-cards h3 {
+			font-size: 1.4rem;
+		}
+		.faq-layout {
+			display: grid;
+			gap: 2.5rem;
+			grid-template-columns: 1fr;
+			align-items: start;
+		}
+		@media (min-width: 900px) {
+			.faq-layout {
+				grid-template-columns: 0.9fr 1.1fr;
+			}
+		}
+		</style>
+	</head>
+	<body>
+		<div class="promo">
+			<div class="container">
+				<span>astera private beta is opening for synthetic RWA credit markets</span>
+				<a href="#access">Request access</a>
+			</div>
+			<button class="promo-close" aria-label="Dismiss banner">
+				<svg
+					width="14"
+					height="14"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+				>
+					<path d="M18 6 6 18M6 6l12 12" />
+				</svg>
+			</button>
+		</div>
+
+		<header class="site-header">
+			<div class="container">
+				<a class="brand" href="index.html">astera</a>
+				<nav class="nav-desktop">
+					<a href="#product">Product</a>
+					<a href="#architecture">Architecture</a>
+					<a href="#agent">Agent Sessions</a>
+					<a href="#risk">Risk</a>
+					<a href="#faq">FAQ</a>
+				</nav>
+				<div class="header-actions">
+					<button class="theme-toggle" aria-label="Toggle theme">
+						<svg
+							class="icon-sun"
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<circle cx="12" cy="12" r="4" />
+							<path
+								d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"
+							/>
+						</svg>
+						<svg
+							class="icon-moon"
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+						</svg>
+					</button>
+					<a class="btn btn-primary btn-sm buy-now-desktop" href="#access"
+						>Launch app</a
+					>
+					<button
+						class="hamburger"
+						aria-label="Open main menu"
+						aria-expanded="false"
+					>
+						<span></span><span></span><span></span>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<div class="mobile-menu">
+			<div class="backdrop"></div>
+			<div class="panel">
+				<a href="#product">Product</a>
+				<a href="#architecture">Architecture</a>
+				<a href="#agent">Agent Sessions</a>
+				<a href="#risk">Risk</a>
+				<a href="#faq">FAQ</a>
+				<a class="btn btn-primary btn-block" href="#access">Launch app</a>
+			</div>
+		</div>
+
+		<main>
+			<section class="section hero-section">
+				<div class="container hero reveal">
+					<h1 class="h-display hero-title" aria-label="Unlock Liquidity Without Selling Exposure">
+						<span>Unlock Liquidity Without Selling Exposure</span>
+					</h1>
+					<p class="lead">
+						Mint synthetic real-world assets, borrow USDC against them, and
+						keep market exposure while your capital stays usable.
+					</p>
+					<a class="btn btn-primary btn-lg hero-cta" href="#access">Launch app</a>
+					<div class="hero-img swap-dashboard" aria-label="Simulated astera dashboard collateralizing USDC on Stellar to mint synthetic SpaceX exposure">
+						<div class="swap-shell">
+							<div class="swap-topbar">
+								<div>
+									<span class="dashboard-label">Collateral route</span>
+									<strong>USDC on Stellar → synthetic SpaceX exposure</strong>
+								</div>
+								<span class="status-chip">
+									<img src="assets/logos/pyth.svg" alt="" aria-hidden="true">
+									Pyth live
+								</span>
+							</div>
+
+							<div class="swap-card input-card">
+								<div class="swap-card-head">
+									<span>Collateral</span>
+									<button class="network-pill" type="button" aria-label="Stellar chain selected">
+										<span class="logo-orb dark-logo" aria-hidden="true">
+											<img src="assets/logos/stellar.svg" alt="">
+										</span>
+										Stellar chain
+									</button>
+								</div>
+								<div class="swap-main">
+									<div class="token-stack">
+										<span class="logo-orb" aria-hidden="true">
+											<img src="assets/logos/usdc.svg" alt="">
+										</span>
+										<div>
+											<strong>10,000.00</strong>
+											<small>USDC collateral supplied on Stellar</small>
+										</div>
+									</div>
+									<button class="asset-pill" type="button" aria-label="USDC selected">
+										<span class="logo-orb" aria-hidden="true">
+											<img src="assets/logos/usdc.svg" alt="">
+										</span>
+										USDC
+									</button>
+								</div>
+							</div>
+
+							<div class="swap-switch" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<path d="M7 10h10l-4-4M17 14H7l4 4" />
+								</svg>
+							</div>
+
+							<div class="swap-card output-card">
+								<div class="swap-card-head">
+									<span>Receive synthetic exposure</span>
+									<button class="network-pill stock-network" type="button" aria-label="Synthetic SpaceX exposure selected">
+										<span class="logo-orb spacex-orb small" aria-hidden="true">
+											<img src="assets/logos/spacex-icon.svg" alt="">
+										</span>
+										SpaceX
+									</button>
+								</div>
+								<div class="swap-main">
+									<div class="token-stack">
+										<span class="logo-orb spacex-orb large" aria-hidden="true">
+											<img src="assets/logos/spacex-icon.svg" alt="">
+										</span>
+										<div>
+											<strong>125.00</strong>
+											<small>sSPACEX synthetic SpaceX exposure</small>
+										</div>
+									</div>
+									<button class="asset-pill" type="button" aria-label="sSPACEX selected">
+										<span class="logo-orb spacex-orb small" aria-hidden="true">
+											<img src="assets/logos/spacex-icon.svg" alt="">
+										</span>
+										sSPACEX
+									</button>
+								</div>
+							</div>
+
+							<div class="collateral-strip" aria-label="Collateral and mint summary">
+								<div>
+									<span>Collateral</span>
+									<strong>10,000 USDC</strong>
+								</div>
+								<div>
+									<span>Chain</span>
+									<strong>Stellar</strong>
+								</div>
+								<div>
+									<span>Mint</span>
+									<strong>sSPACEX</strong>
+								</div>
+								<div>
+									<span>Oracle</span>
+									<strong>Pyth</strong>
+								</div>
+							</div>
+
+							<div class="quote-row">
+								<div>
+									<span>Collateral ratio</span>
+									<strong>150%</strong>
+								</div>
+								<div>
+									<span>Health factor</span>
+									<strong>1.82</strong>
+								</div>
+								<div>
+									<span>Borrow power</span>
+									<strong>$4,000</strong>
+								</div>
+							</div>
+
+							<div class="route-line">
+								<span>USDC</span>
+								<i></i>
+								<span>Stellar</span>
+								<i></i>
+								<span>Soroban vault</span>
+								<i></i>
+								<span>sSPACEX</span>
+							</div>
+
+							<button class="btn btn-primary btn-lg dashboard-action" type="button">
+								Collateralize USDC
+							</button>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="product">
+				<div class="container">
+					<div class="feature-cards">
+						<div class="card reveal">
+							<div class="product-visual mint-visual" aria-label="Synthetic minting interface for USDC collateral and sSPACEX exposure">
+								<div class="visual-top">
+									<span>Mint synthetic exposure</span>
+									<strong>150% collateral</strong>
+								</div>
+								<div class="mini-swap-card">
+									<span>Deposit</span>
+									<div>
+										<img src="assets/logos/usdc.svg" alt="">
+										<strong>10,000.00</strong>
+										<em>USDC</em>
+									</div>
+								</div>
+								<div class="mini-swap-card receive">
+									<span>Mint</span>
+									<div>
+										<img src="assets/logos/spacex-icon.svg" alt="">
+										<strong>125.00</strong>
+										<em>sSPACEX</em>
+									</div>
+								</div>
+								<div class="visual-route">
+									<span>USDC</span><i></i><span>Stellar</span><i></i><span>sSPACEX</span>
+								</div>
+							</div>
+							<div>
+								<span class="eyebrow-text">Synthetic Engine</span>
+								<h3 style="margin-top:.6rem">
+									Mint synthetic exposure to stocks, ETFs, commodities, and
+									indices from USDC collateral
+								</h3>
+								<p class="muted" style="margin-top:.75rem">
+									Users create synthetic exposure to SpaceX, ETFs, commodities, and indices
+									assets while oracle pricing keeps collateral ratios visible.
+								</p>
+							</div>
+						</div>
+						<div class="card reveal">
+							<div class="product-visual agent-console" aria-label="Delegated AI agent session with intent, credit limit, x402 rail, and expiry">
+								<div class="visual-top">
+									<span>Delegated agent session</span>
+									<strong>Revocable</strong>
+								</div>
+								<div class="intent-row">Buy approved inference credits under $480</div>
+								<div class="limit-grid">
+									<div><span>Credit limit</span><strong>$500</strong></div>
+									<div><span>Risk</span><strong>Low</strong></div>
+								</div>
+								<div class="spend-meter"><span></span></div>
+								<div class="visual-route">
+									<span>Vault</span><i></i><span>x402</span><i></i><span>API</span>
+								</div>
+							</div>
+							<div>
+								<span class="eyebrow-text">Agent Credit</span>
+								<h3 style="margin-top:.6rem">
+									Set an intent and credit limit so AI agents can make x402
+									purchases on your behalf
+								</h3>
+								<p class="muted" style="margin-top:.75rem">
+									Delegated sessions are bounded by max spend, category rules,
+									duration, risk level, and revocation.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="container">
+					<div class="center reveal" style="margin-bottom:3.5rem">
+						<span class="eyebrow">Flow</span>
+						<h2 class="h2" style="margin-top:1rem">
+							One Vault,<br>Multiple Capital Uses
+						</h2>
+						<p class="lead" style="margin-top:1rem">
+							A single collateral position can preserve exposure, unlock stablecoin
+							liquidity, and fund bounded agent sessions.
+						</p>
+					</div>
+					<div class="capital-steps reveal">
+						<div>
+							<img src="assets/logos/usdc.svg" alt="">
+							<strong>Deposit USDC</strong>
+							<span>Supply collateral on Stellar.</span>
+						</div>
+						<div>
+							<img src="assets/logos/spacex-icon.svg" alt="">
+							<strong>Mint exposure</strong>
+							<span>Create synthetic SpaceX exposure from the vault.</span>
+						</div>
+						<div>
+							<img src="assets/logos/x402.svg" alt="">
+							<strong>Delegate spend</strong>
+							<span>Let agents pay through bounded x402 sessions.</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="architecture">
+				<div class="container">
+					<div class="feature-row reveal">
+						<div class="product-visual architecture-visual large-visual" aria-label="astera protocol architecture with synthetic engine, oracle layer, credit engine, payment layer, and Soroban smart contracts">
+							<div class="visual-top">
+								<span>Protocol route</span>
+								<strong>Soroban live</strong>
+							</div>
+							<div class="architecture-hub">
+								<div class="module-card">
+									<img src="assets/logos/spacex-icon.svg" alt="">
+									<span>Synthetic Engine</span>
+									<small>mint · burn · ratios</small>
+								</div>
+								<div class="module-card">
+									<img src="assets/logos/pyth.svg" alt="">
+									<span>Oracle Layer</span>
+									<small>Pyth price feeds</small>
+								</div>
+								<div class="soroban-core">
+									<img src="assets/logos/stellar.svg" alt="">
+									<strong>Soroban</strong>
+									<small>smart contracts</small>
+								</div>
+								<div class="module-card">
+									<img src="assets/logos/usdc.svg" alt="">
+									<span>Credit Engine</span>
+									<small>LTV · health · limits</small>
+								</div>
+								<div class="module-card">
+									<span class="x402-mark">x402</span>
+									<span>Payment Layer</span>
+									<small>agent spend rails</small>
+								</div>
+							</div>
+							<div class="visual-route architecture-route">
+								<span>USDC vault</span><i></i><span>Pyth</span><i></i><span>sSPACEX credit</span><i></i><span>x402</span>
+							</div>
+						</div>
+						<div>
+							<span class="eyebrow-text">Protocol Architecture</span>
+							<h2 class="h2" style="margin:.75rem 0 1rem">
+								Built on Soroban with oracle-priced credit controls
+							</h2>
+							<p class="muted">
+								The synthetic engine, Pyth oracle layer, credit engine, payment
+								layer, and delegated agent sessions all connect through Soroban
+								smart contracts.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="agent">
+				<div class="container">
+					<div class="feature-row reverse reveal">
+						<div class="product-visual agent-console large-visual" aria-label="AI agent spending session with x402 and collateral-backed credit limit">
+							<div class="visual-top">
+								<span>Agent delegated session</span>
+								<strong>Active</strong>
+							</div>
+							<div class="intent-row">Intent: buy inference, storage, and data under $500</div>
+							<div class="agent-route-panel">
+								<div>
+									<img src="assets/logos/usdc.svg" alt="">
+									<span>Collateral vault</span>
+									<strong>$10,000</strong>
+								</div>
+								<i></i>
+								<div>
+									<span class="x402-mark">x402</span>
+									<span>Agent pay rail</span>
+									<strong>$312 used</strong>
+								</div>
+							</div>
+							<div class="limit-grid">
+								<div><span>Limit</span><strong>$500</strong></div>
+								<div><span>Expiry</span><strong>7 days</strong></div>
+								<div><span>Risk</span><strong>Low</strong></div>
+							</div>
+							<div class="spend-meter"><span></span></div>
+						</div>
+						<div>
+							<span class="eyebrow-text">Delegated Sessions</span>
+							<h2 class="h2" style="margin:.75rem 0 1rem">
+								Give the agent a credit limit, not your wallet
+							</h2>
+							<p class="muted">
+								The user fills intent, acceptable risk, max spend, categories,
+								and expiry. The agent can then make approved x402 purchases from
+								collateral-backed credit.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="risk">
+				<div class="container">
+					<div class="feature-cards">
+						<div class="card reveal">
+							<div class="product-visual risk-visual" aria-label="Risk monitor for health factor, loan-to-value, oracle freshness, and liquidation thresholds">
+								<div class="visual-top">
+									<span>Risk monitor</span>
+									<strong>Healthy</strong>
+								</div>
+								<div class="limit-grid">
+									<div><span>Health factor</span><strong>1.82</strong></div>
+									<div><span>LTV</span><strong>61%</strong></div>
+								</div>
+								<div class="oracle-strip">
+									<img src="assets/logos/pyth.svg" alt="">
+									<span>Pyth oracle update</span>
+									<strong>fresh</strong>
+								</div>
+								<svg class="risk-chart" viewBox="0 0 320 92" aria-hidden="true">
+									<path d="M8 74 62 52 116 61 174 28 230 40 312 12" />
+									<path class="risk-fill" d="M8 74 62 52 116 61 174 28 230 40 312 12 312 92 8 92Z" />
+								</svg>
+								<div class="spend-meter"><span></span></div>
+							</div>
+							<div>
+								<span class="eyebrow-text">Risk Management</span>
+								<h3 style="margin-top:.6rem">
+									Health factor, LTV, oracle freshness, and liquidations are
+									visible by design
+								</h3>
+								<p class="muted" style="margin-top:.75rem">
+									Credit is useful because it is controlled. Borrowing power
+									updates as market prices and collateral values move.
+								</p>
+							</div>
+						</div>
+						<div class="card reveal">
+							<div class="product-visual capital-visual" aria-label="Synthetic RWA exposure becoming collateral-backed USDC liquidity">
+								<div class="visual-top">
+									<span>Capital route</span>
+									<strong>Collateral-backed credit</strong>
+								</div>
+								<div class="capital-flow">
+									<div>
+										<img src="assets/logos/spacex-icon.svg" alt="">
+										<strong>sSPACEX</strong>
+										<span>exposure</span>
+									</div>
+									<i></i>
+									<div>
+										<img src="assets/logos/usdc.svg" alt="">
+										<strong>USDC</strong>
+										<span>liquidity</span>
+									</div>
+								</div>
+								<div class="collateral-ticket">
+									<span>Collateral vault</span>
+									<strong>sSPACEX position</strong>
+									<em>150% collateral ratio</em>
+								</div>
+								<div class="visual-route">
+									<span>Hold exposure</span><i></i><span>Borrow USDC</span>
+								</div>
+							</div>
+							<div>
+								<span class="eyebrow-text">Capital Efficiency</span>
+								<h3 style="margin-top:.6rem">
+									Synthetic assets become productive collateral instead of idle
+									exposure
+								</h3>
+								<p class="muted" style="margin-top:.75rem">
+									Users do not have to choose between holding exposure and
+									accessing liquidity. astera is designed to enable both.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="faq">
+				<div class="container">
+					<div class="faq-layout">
+						<div class="reveal">
+							<span class="eyebrow">FAQ</span>
+							<h2 class="h2" style="margin:1rem 0 .75rem">
+								What builders and investors ask first
+							</h2>
+							<p class="muted">
+								The short version of astera's credit and agent-spending model.
+							</p>
+						</div>
+						<div class="faq reveal">
+							<div class="faq-item">
+								<button class="faq-q" aria-expanded="false">
+									What is astera?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+								</button>
+								<div class="faq-a">
+									<div>
+										<p>
+											astera is a decentralized credit protocol for synthetic
+											real-world assets on Stellar and Soroban.
+										</p>
+									</div>
+								</div>
+							</div>
+							<div class="faq-item">
+								<button class="faq-q" aria-expanded="false">
+									How do users borrow?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+								</button>
+								<div class="faq-a">
+									<div>
+										<p>
+											Users mint synthetic assets, deposit them as collateral,
+											and borrow USDC based on oracle-priced loan-to-value rules.
+										</p>
+									</div>
+								</div>
+							</div>
+							<div class="faq-item">
+								<button class="faq-q" aria-expanded="false">
+									What are agent delegated sessions?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+								</button>
+								<div class="faq-a">
+									<div>
+										<p>
+											They are bounded sessions where an AI agent receives intent,
+											risk limits, expiry, and a credit limit for x402 purchases.
+										</p>
+									</div>
+								</div>
+							</div>
+							<div class="faq-item">
+								<button class="faq-q" aria-expanded="false">
+									Why Stellar?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+								</button>
+								<div class="faq-a">
+									<div>
+										<p>
+											Stellar gives astera fast settlement, low fees, USDC
+											liquidity, and Soroban smart contracts for programmable
+											finance.
+										</p>
+									</div>
+								</div>
+							</div>
+							<div class="faq-item">
+								<button class="faq-q" aria-expanded="false">
+									What manages protocol risk?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></svg>
+								</button>
+								<div class="faq-a">
+									<div>
+										<p>
+											Oracle pricing, collateral ratios, LTV limits, health
+											factors, and liquidation engines protect credit markets.
+										</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="container">
+					<div class="center reveal protocol-heading">
+						<span class="eyebrow">Research</span>
+						<h2 class="h2" style="margin-top:1rem">Protocol Notes</h2>
+						<p class="lead" style="margin-top:1rem">
+							Key areas behind astera's synthetic credit layer.
+						</p>
+					</div>
+					<div class="protocol-carousel reveal" aria-label="Protocol notes carousel">
+						<button class="carousel-arrow carousel-prev" type="button" aria-label="Previous protocol note">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+						</button>
+						<div class="protocol-track">
+							<a class="blog-card protocol-card protocol-slide is-active" href="#architecture">
+							<div class="protocol-visual route-visual protocol-screen" aria-hidden="true">
+								<div class="protocol-topline">
+									<span>Collateral route</span>
+									<strong>healthy</strong>
+								</div>
+								<div class="protocol-swap-mini">
+									<div class="mini-leg">
+										<span>Supply</span>
+										<div>
+											<img src="assets/logos/usdc.svg" alt="">
+											<strong>10,000</strong>
+											<em>USDC</em>
+										</div>
+									</div>
+									<div class="mini-switch">
+										<img src="assets/logos/stellar.svg" alt="">
+									</div>
+									<div class="mini-leg receive">
+										<span>Mint</span>
+										<div>
+											<img src="assets/logos/spacex-icon.svg" alt="">
+											<strong>125.00</strong>
+											<em>sSPACEX</em>
+										</div>
+									</div>
+								</div>
+								<div class="protocol-metrics">
+									<div><span>Vault</span><strong>Soroban</strong></div>
+									<div><span>LTV</span><strong>61%</strong></div>
+									<div><span>HF</span><strong>1.82</strong></div>
+								</div>
+								<div class="protocol-route-line">
+									<span>USDC</span><i></i><span>Stellar</span><i></i><span>sSPACEX</span>
+								</div>
+							</div>
+							<time>Architecture</time>
+							<h3>Soroban Credit Markets</h3>
+						</a>
+						<a class="blog-card protocol-card protocol-slide" href="#risk">
+							<div class="protocol-visual oracle-visual protocol-screen" aria-hidden="true">
+								<div class="protocol-topline">
+									<span><img src="assets/logos/pyth.svg" alt=""> Pyth price feed</span>
+									<strong>live</strong>
+								</div>
+								<div class="oracle-price-row">
+									<div>
+										<span>SPACEX</span>
+										<strong>Oracle feed</strong>
+									</div>
+									<div>
+										<span>Update</span>
+										<strong>0.4s</strong>
+									</div>
+								</div>
+								<svg viewBox="0 0 360 150" class="oracle-chart">
+									<path class="chart-fill" d="M20 122 90 88 150 102 215 42 282 72 340 26 340 150 20 150Z" />
+									<path d="M20 122 90 88 150 102 215 42 282 72 340 26" />
+									<circle cx="215" cy="42" r="6" />
+								</svg>
+								<div class="protocol-metrics">
+									<div><span>Asset</span><strong>sSPACEX</strong></div>
+									<div><span>Credit</span><strong>Bounded</strong></div>
+									<div><span>Oracle</span><strong>Pyth</strong></div>
+								</div>
+							</div>
+							<time>Risk</time>
+							<h3>Oracle-Priced Borrowing</h3>
+						</a>
+						<a class="blog-card protocol-card protocol-slide" href="#agent">
+							<div class="protocol-visual agent-visual protocol-screen" aria-hidden="true">
+								<div class="protocol-topline">
+									<span><img src="assets/logos/x402.svg" alt=""> x402 agent pay</span>
+									<strong>revocable</strong>
+								</div>
+								<div class="http-flow">
+									<div>
+										<span>HTTP</span>
+										<strong>402</strong>
+										<em>Payment Required</em>
+									</div>
+									<i></i>
+									<div>
+										<span>Pay</span>
+										<strong>$0.18</strong>
+										<em>USDC</em>
+									</div>
+									<i></i>
+									<div>
+										<span>Access</span>
+										<strong>API</strong>
+										<em>granted</em>
+									</div>
+								</div>
+								<div class="intent-mini">Intent: approved compute credits under $480</div>
+								<div class="protocol-metrics">
+									<div><span>Limit</span><strong>$500</strong></div>
+									<div><span>Used</span><strong>$312</strong></div>
+									<div><span>Expiry</span><strong>7d</strong></div>
+								</div>
+								<div class="mini-progress"><span></span></div>
+							</div>
+							<time>x402</time>
+							<h3>Intent-Based Agent Spend</h3>
+						</a>
+						</div>
+						<button class="carousel-arrow carousel-next" type="button" aria-label="Next protocol note">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+						</button>
+						<div class="carousel-dots" aria-label="Protocol note slides">
+							<button type="button" class="is-active" aria-label="Show architecture note"></button>
+							<button type="button" aria-label="Show risk note"></button>
+							<button type="button" aria-label="Show x402 note"></button>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="access">
+				<div class="container">
+					<div class="cta-band reveal">
+						<div class="cta-inner">
+							<div>
+								<h2>Unlock liquidity without selling your investments.</h2>
+								<p class="muted" style="margin-bottom:1.5rem">
+									Mint synthetic RWAs, borrow USDC, and delegate controlled
+									agent payments through x402.
+								</p>
+								<a class="btn btn-primary btn-lg" href="mailto:hello@astera.finance"
+									>Request access</a
+								>
+							</div>
+							<div>
+								<h3 style="margin-bottom:.75rem">Credit for synthetic capital</h3>
+								<p class="muted">
+									astera turns synthetic exposure into collateral-backed credit,
+									and credit into programmable spending power.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">
+				<div class="footer-top">
+					<div>
+						<div class="brand">astera</div>
+						<p>
+							The credit layer for synthetic real-world assets on Stellar.
+						</p>
+						<div class="footer-route" aria-hidden="true">
+							<div>
+								<span>Live collateral route</span>
+								<strong>USDC → synthetic equities</strong>
+							</div>
+							<div class="footer-route-icons">
+								<img src="assets/logos/usdc.svg" alt="">
+								<img src="assets/logos/stellar.svg" alt="">
+								<img src="assets/logos/apple.svg" alt="">
+								<img src="assets/logos/spacex-icon.svg" alt="">
+								<span>sETF</span>
+							</div>
+						</div>
+					</div>
+					<div class="footer-col">
+						<h3>Product</h3>
+						<a href="#product">Synthetic Assets</a>
+						<a href="#agent">Agent Sessions</a>
+					</div>
+					<div class="footer-col">
+						<h3>Protocol</h3>
+						<a href="#architecture">Architecture</a>
+						<a href="#risk">Risk Management</a>
+					</div>
+				</div>
+				<div class="footer-bottom">
+					<span>© 2026. All rights reserved. astera</span>
+					<div class="socials">
+						<a href="#" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 4H5.4l12.3 16Z"/></svg></a>
+						<a href="#" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.8 4.6 18.8 5 18.8 5c.7 1.6.2 2.9.1 3.2.8.9 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a>
+					</div>
+				</div>
+			</div>
+			<div class="footer-wordmark" aria-hidden="true">astera</div>
+		</footer>
+		<script src="script.js"></script>
+	</body>
+</html>

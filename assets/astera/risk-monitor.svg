@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-labelledby="title desc">
+  <title id="title">Risk monitor</title>
+  <desc id="desc">Health factor, loan-to-value, oracle price, and liquidation threshold monitor.</desc>
+  <rect width="900" height="680" rx="34" fill="#edf5f7"/>
+  <rect x="78" y="72" width="744" height="536" rx="30" fill="#ffffff" stroke="#d6dde0" stroke-width="2"/>
+  <text x="122" y="142" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="900" fill="#111820">Risk management</text>
+  <g font-family="Inter, Arial, sans-serif" font-weight="800">
+    <rect x="122" y="202" width="300" height="150" rx="22" fill="#f7fafb" stroke="#d6dde0" stroke-width="2"/>
+    <text x="154" y="258" font-size="22" fill="#566574">Health factor</text>
+    <text x="154" y="314" font-size="56" fill="#111820">1.82</text>
+    <rect x="478" y="202" width="300" height="150" rx="22" fill="#f7fafb" stroke="#d6dde0" stroke-width="2"/>
+    <text x="510" y="258" font-size="22" fill="#566574">Loan-to-value</text>
+    <text x="510" y="314" font-size="56" fill="#111820">61%</text>
+    <rect x="122" y="400" width="656" height="86" rx="20" fill="#f7fafb" stroke="#d6dde0" stroke-width="2"/>
+    <text x="154" y="454" font-size="24" fill="#566574">Pyth oracle update</text>
+    <text x="742" y="454" text-anchor="end" font-size="30" fill="#087e54">fresh</text>
+    <rect x="122" y="522" width="656" height="16" rx="8" fill="#dbe3e6"/>
+    <rect x="122" y="522" width="446" height="16" rx="8" fill="#39deb0"/>
+  </g>
+</svg>

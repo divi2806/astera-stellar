@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">astera collateral vault</title>
+  <desc id="desc">A collateral vault interface showing synthetic asset positions, borrowed USDC, health factor, and x402 agent payment flow.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fbfc"/>
+      <stop offset="1" stop-color="#eaf3f5"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0" stop-color="#28c9f4"/>
+      <stop offset="1" stop-color="#38f0a3"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="850" rx="42" fill="url(#bg)" stroke="#ccd4d8" stroke-width="2"/>
+  <path d="M210 555C340 390 530 420 675 572C792 695 960 645 1080 505" fill="none" stroke="url(#accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 26" filter="url(#glow)"/>
+  <circle cx="225" cy="555" r="78" fill="#f8fafb" stroke="#c5ccd0" stroke-width="4"/>
+  <circle cx="760" cy="612" r="88" fill="#f8fafb" stroke="#33dac2" stroke-width="5"/>
+  <circle cx="1085" cy="505" r="82" fill="#f8fafb" stroke="#c5ccd0" stroke-width="4"/>
+  <text x="760" y="610" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="29" font-weight="700" fill="#121922">Vault</text>
+  <text x="760" y="648" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="700" fill="#586775">Collateral</text>
+  <text x="1085" y="498" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#121922">x402</text>
+  <text x="1085" y="535" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="19" font-weight="700" fill="#586775">Agent pay</text>
+  <g transform="translate(68 70)">
+    <rect width="620" height="560" rx="34" fill="#f6fafb" stroke="#c5ccd0" stroke-width="2"/>
+    <text x="42" y="72" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#566574">Collateral vault</text>
+    <rect x="452" y="36" width="120" height="54" rx="27" fill="none" stroke="#91c6b5" stroke-width="2"/>
+    <text x="512" y="72" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#087e54">Healthy</text>
+    <g font-family="Inter, Arial, sans-serif" font-weight="800">
+      <rect x="42" y="125" width="536" height="84" rx="14" fill="#fff" stroke="#d7dde0" stroke-width="2"/>
+      <text x="68" y="178" font-size="26" fill="#586775">sAAPL</text>
+      <text x="552" y="178" text-anchor="end" font-size="34" fill="#101820">$6,500</text>
+      <rect x="42" y="229" width="536" height="84" rx="14" fill="#fff" stroke="#d7dde0" stroke-width="2"/>
+      <text x="68" y="282" font-size="26" fill="#586775">sSPY</text>
+      <text x="552" y="282" text-anchor="end" font-size="34" fill="#101820">$4,200</text>
+      <rect x="42" y="333" width="536" height="84" rx="14" fill="#fff" stroke="#d7dde0" stroke-width="2"/>
+      <text x="68" y="386" font-size="26" fill="#586775">sNVDA</text>
+      <text x="552" y="386" text-anchor="end" font-size="34" fill="#101820">$3,850</text>
+      <rect x="42" y="455" width="260" height="104" rx="14" fill="#f7fbfc" stroke="#d7dde0" stroke-width="2"/>
+      <text x="68" y="507" font-size="24" fill="#586775">Borrowed</text>
+      <text x="68" y="548" font-size="40" fill="#101820">$4,000</text>
+      <rect x="324" y="455" width="254" height="104" rx="14" fill="#f7fbfc" stroke="#d7dde0" stroke-width="2"/>
+      <text x="350" y="507" font-size="24" fill="#586775">Health factor</text>
+      <text x="350" y="548" font-size="40" fill="#101820">1.82</text>
+    </g>
+    <rect x="42" y="585" width="536" height="16" rx="8" fill="#d6dee1"/>
+    <rect x="42" y="585" width="388" height="16" rx="8" fill="url(#accent)"/>
+  </g>
+</svg>

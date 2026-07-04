@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Oracle-backed credit</title>
+  <desc id="desc">Pyth prices flowing into astera credit limits.</desc>
+  <rect width="900" height="620" rx="34" fill="#edf5f7"/>
+  <polyline points="110,430 240,350 360,390 495,220 640,270 790,160" fill="none" stroke="#34d8c3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffffff" stroke="#c8d0d4" stroke-width="3">
+    <rect x="86" y="96" width="310" height="134" rx="26"/>
+    <rect x="504" y="390" width="310" height="134" rx="26"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-weight="900">
+    <text x="126" y="158" font-size="32" fill="#111820">Pyth price feed</text>
+    <text x="126" y="196" font-size="22" fill="#566574">fresh collateral values</text>
+    <text x="544" y="452" font-size="32" fill="#111820">Credit limit</text>
+    <text x="544" y="490" font-size="22" fill="#566574">updates with market risk</text>
+  </g>
+</svg>
