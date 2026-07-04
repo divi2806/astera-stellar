@@ -3,42 +3,42 @@
 /* ---------- Fonts ---------- */
 @font-face {
 	font-family: sfProDisplay;
-	src: url(assets/fonts/sf-pro-display-300.otf) format("opentype");
+	src: url(/assets/fonts/sf-pro-display-300.otf) format("opentype");
 	font-weight: 300;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: sfProDisplay;
-	src: url(assets/fonts/sf-pro-display-400.otf) format("opentype");
+	src: url(/assets/fonts/sf-pro-display-400.otf) format("opentype");
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: sfProDisplay;
-	src: url(assets/fonts/sf-pro-display-500.otf) format("opentype");
+	src: url(/assets/fonts/sf-pro-display-500.otf) format("opentype");
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: sfProDisplay;
-	src: url(assets/fonts/sf-pro-display-700.otf) format("opentype");
+	src: url(/assets/fonts/sf-pro-display-700.otf) format("opentype");
 	font-weight: 700;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: InstrumentSerif;
-	src: url(assets/fonts/instrument-serif-regular.ttf) format("truetype");
+	src: url(/assets/fonts/instrument-serif-regular.ttf) format("truetype");
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
 	font-family: InstrumentSerif;
-	src: url(assets/fonts/instrument-serif-italic.ttf) format("truetype");
+	src: url(/assets/fonts/instrument-serif-italic.ttf) format("truetype");
 	font-weight: 400;
 	font-style: italic;
 	font-display: swap;
@@ -2807,3 +2807,54 @@ body.menu-open .mobile-menu .panel {
 	animation: none;
 	mix-blend-mode: normal;
 }
+
+
+/* ---------- Page-specific layout from original static page ---------- */
+.hero {
+			text-align: center;
+			padding-block: 1rem 0;
+		}
+		.hero .lead {
+			margin-top: 1.45rem;
+		}
+		.hero .hero-cta {
+			margin-top: 1.3rem;
+		}
+		.hero-img {
+			max-width: 760px;
+			margin: 1.8rem auto 0;
+		}
+		.feature-cards {
+			display: grid;
+			gap: 1.75rem;
+			grid-template-columns: 1fr;
+		}
+		@media (min-width: 768px) {
+			.feature-cards {
+				grid-template-columns: 1fr 1fr;
+			}
+		}
+		.feature-cards .card {
+			padding: 2rem;
+			display: flex;
+			flex-direction: column;
+			gap: 1.5rem;
+		}
+		.feature-cards .rounded-img {
+			aspect-ratio: 4 / 3;
+			background: var(--muted);
+		}
+		.feature-cards h3 {
+			font-size: 1.4rem;
+		}
+		.faq-layout {
+			display: grid;
+			gap: 2.5rem;
+			grid-template-columns: 1fr;
+			align-items: start;
+		}
+		@media (min-width: 900px) {
+			.faq-layout {
+				grid-template-columns: 0.9fr 1.1fr;
+			}
+		}

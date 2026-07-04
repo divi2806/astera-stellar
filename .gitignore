@@ -12,6 +12,8 @@ dist/
 build/
 .next/
 out/
+.tmp/
+tsconfig.tsbuildinfo
 
 # Local environment files
 .env
@@ -24,4 +26,3 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-

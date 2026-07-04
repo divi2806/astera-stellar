@@ -70,10 +70,30 @@ The agent can then make approved x402 purchases from the user's collateral-backe
 - USDC
 - Pyth oracle feeds
 - x402 payment rails
+- Next.js
+
+## Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
 
 ## Product Vision
 
 astera is designed to become the capital layer where synthetic exposure, collateral-backed credit, and programmable agent payments meet.
 
 Instead of choosing between holding exposure and accessing liquidity, users can do both.
-
