@@ -32,7 +32,7 @@ export function LandingPage() {
 		            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
 		          </svg>
 		        </button>
-		        <a className="btn btn-primary btn-sm buy-now-desktop" href="#access">Launch app</a>
+		        <a className="btn btn-primary btn-sm buy-now-desktop" href="/app">Launch app</a>
 		        <button className="hamburger" aria-label="Open main menu" aria-expanded="false">
 		          <span /><span /><span />
 		        </button>
@@ -47,7 +47,7 @@ export function LandingPage() {
 		      <a href="#agent">Agent Sessions</a>
 		      <a href="#risk">Risk</a>
 		      <a href="#faq">FAQ</a>
-		      <a className="btn btn-primary btn-block" href="#access">Launch app</a>
+		      <a className="btn btn-primary btn-block" href="/app">Launch app</a>
 		    </div>
 		  </div>
 		  <main>
@@ -60,7 +60,7 @@ export function LandingPage() {
 		          Mint synthetic real-world assets, borrow USDC against them, and
 		          keep market exposure while your capital stays usable.
 		        </p>
-		        <a className="btn btn-primary btn-lg hero-cta" href="#access">Launch app</a>
+		        <a className="btn btn-primary btn-lg hero-cta" href="/app">Launch app</a>
 		        <div className="hero-img swap-dashboard" aria-label="Simulated astera dashboard collateralizing USDC on Stellar to mint synthetic SpaceX exposure">
 		          <div className="swap-shell">
 		            <div className="swap-topbar">
@@ -175,9 +175,9 @@ export function LandingPage() {
 		              <i />
 		              <span>sSPACEX</span>
 		            </div>
-		            <button className="btn btn-primary btn-lg dashboard-action" type="button">
+		            <a className="btn btn-primary btn-lg dashboard-action" href="/app">
 		              Collateralize USDC
-		            </button>
+		            </a>
 		          </div>
 		        </div>
 		      </div>

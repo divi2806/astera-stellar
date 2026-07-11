@@ -1,0 +1,18 @@
+[package]
+name = "astera-protocol"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["lib", "cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+# soroban-env-host accepts `>=2`; pinning this avoids the incompatible 3.x
+# rand-core API selected by a fresh Cargo resolution.
+ed25519-dalek = "=2.2.0"

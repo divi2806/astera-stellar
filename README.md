@@ -1,99 +1,100 @@
 # astera
 
-astera is a credit layer for synthetic real-world assets on Stellar.
+astera is a synthetic RWA credit protocol on Stellar. It turns collateral into
+oracle-priced market exposure and lets users borrow liquidity without selling
+that exposure.
 
-It lets users mint synthetic exposure to assets such as stocks, ETFs, commodities, and indices, then use that exposure as collateral to borrow USDC without selling their position. The goal is simple: keep market exposure while unlocking usable liquidity.
+The product pairs a clean portfolio interface with a Soroban vault that tracks
+collateral, synthetic positions, debt, health, liquidation eligibility, and
+delegated agent budgets.
 
-## What astera Does
+## Product flow
 
-astera turns synthetic assets into productive capital.
+1. Deposit XLM or Circle USDC into an isolated Soroban vault.
+2. Select a market and mint a synthetic position using a Pyth Core price.
+3. Use the synthetic position's risk-adjusted value to borrow XLM or USDC.
+4. Repay debt, burn exposure, and withdraw collateral when the account remains
+   above the protocol's health threshold.
 
-Users can:
+Synthetic positions in this testnet vault are non-transferable claims. This
+keeps the risk engine, oracle rules, and liquidation path isolated while the
+transferable-token layer remains an audit-bound production concern.
 
-- Deposit USDC on Stellar
-- Mint synthetic real-world assets
-- Use synthetic positions as collateral
-- Borrow USDC against collateralized exposure
-- Monitor loan-to-value, health factor, oracle pricing, and liquidation risk
-- Delegate controlled agent spending through intent-based x402 sessions
+## Markets
 
-## Why It Matters
+The app includes 20 Pyth-backed markets, each with a displayed Core feed ID
+and Beta feed ID:
 
-Investors often need liquidity without wanting to sell long-term positions. Selling can interrupt exposure, reduce upside, and create operational or tax friction.
+- 15 equities: AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, NFLX, COIN, PLTR,
+  HOOD, ABNB, RKLB, ORCL, and IBM.
+- 4 ETFs: SPY, QQQ, IWM, and DIA.
+- 1 RWA: GLD.
 
-astera brings the lending model used across crypto-native assets to synthetic real-world assets. A user can keep exposure to a market while borrowing stablecoin liquidity against it.
+## Risk model
 
-## Core Protocol Layers
+The protocol enforces a different risk profile for each collateral asset and
+synthetic market:
 
-### Synthetic Engine
+- XLM is credited at an 80% collateral factor; USDC at 98%.
+- Synthetic initial margin ranges from 145% to 180%, by market volatility.
+- Borrow LTV ranges from 40% to 60%.
+- A dynamic skew buffer increases margin as market open interest approaches
+  its debt ceiling.
+- Pyth price freshness and confidence bounds are checked for collateral,
+  minting, borrowing, and liquidation.
+- Liquidation begins below a 1.10x health factor and uses an 8% bonus.
 
-Mints and burns synthetic real-world assets while enforcing collateral ratios and pricing rules.
+## Delegated agent credit
 
-### Oracle Layer
+An owner can create a revocable on-chain agent session with an agent address,
+credit limit, risk level, expiry, amount used, and active status. The x402
+facilitator is responsible for verifying the request's intent and category
+policy before it consumes that budget.
 
-Uses Pyth price feeds to value synthetic assets, collateral positions, and borrowing limits.
+## Stack
 
-### Credit Engine
+- Next.js App Router, React, TypeScript, and local Instrument Serif
+- Stellar JavaScript SDK and Freighter wallet signing
+- Stellar Testnet and Soroban contracts written with `soroban-sdk`
+- Pyth Hermes Core prices, with Core and Beta feed IDs exposed in the UI
+- Circle USDC testnet asset contract and Stellar XLM asset contract
 
-Manages loan-to-value calculations, health factors, borrowing power, and liquidation logic.
-
-### Payment Layer
-
-Routes borrowed USDC through Stellar-based payment flows and x402-compatible agent payments.
-
-### Delegated Agent Sessions
-
-Users can assign bounded credit to an AI agent by defining:
-
-- Intent
-- Credit limit
-- Allowed categories
-- Risk constraints
-- Expiry
-- Revocation permissions
-
-The agent can then make approved x402 purchases from the user's collateral-backed credit line, without requiring the user to manually pre-fund every transaction.
-
-## Example Flow
-
-1. A user deposits USDC on Stellar.
-2. astera mints synthetic exposure to selected real-world assets.
-3. The user collateralizes the synthetic position.
-4. Pyth oracles update collateral value and borrowing power.
-5. The user borrows USDC while keeping exposure.
-6. The user can spend directly or delegate a controlled credit limit to an AI agent.
-
-## Built On
-
-- Stellar
-- Soroban smart contracts
-- USDC
-- Pyth oracle feeds
-- x402 payment rails
-- Next.js
-
-## Development
-
-Install dependencies:
+## Run the app
 
 ```bash
 npm install
-```
-
-Run the development server:
-
-```bash
 npm run dev
 ```
 
-Create a production build:
+Open [http://localhost:3000/app](http://localhost:3000/app). To transact,
+connect Freighter configured for Stellar Testnet and fund the wallet with
+testnet XLM. Circle testnet USDC can be used after it has been added to the
+wallet and supplied to the pool by a liquidity provider.
+
+## Verify
 
 ```bash
+npm run typecheck
 npm run build
+cargo test --manifest-path contracts/Cargo.toml
+stellar contract build --manifest-path contracts/Cargo.toml --out-dir contracts/target/wasm
 ```
 
-## Product Vision
+## Testnet contract
 
-astera is designed to become the capital layer where synthetic exposure, collateral-backed credit, and programmable agent payments meet.
+```text
+CCJXWUAAGQEBBIAS7VBVZ2QQRHSUZIAXWP7YDHGEHK5KEB4XFBP5XJEI
+```
 
-Instead of choosing between holding exposure and accessing liquidity, users can do both.
+Inspect it in [Stellar Lab](https://lab.stellar.org/r/testnet/contract/CCJXWUAAGQEBBIAS7VBVZ2QQRHSUZIAXWP7YDHGEHK5KEB4XFBP5XJEI).
+
+Refresh the oracle relay and market configuration from a funded local Stellar
+CLI identity:
+
+```bash
+STELLAR_TESTNET_IDENTITY=your-testnet-alias ./scripts/configure-testnet.sh
+```
+
+The command refreshes prices and configuration. Add
+`SEED_XLM_LIQUIDITY=1` only when intentionally providing 2,000 testnet XLM of
+pool liquidity.
