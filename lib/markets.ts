@@ -5,6 +5,7 @@ export type Market = {
 	symbol: string;
 	name: string;
 	category: MarketCategory;
+	logoSrc: string;
 	pythFeedId: string;
 	pythBetaFeedId: string;
 	initialMarginBps: number;
@@ -15,6 +16,29 @@ export type Market = {
 
 const STOCK_DEBT_CEILING_E8 = "100000000000000";
 const ETF_DEBT_CEILING_E8 = "150000000000000";
+
+const MARKET_LOGOS: Record<string, string> = {
+	AAPL: "/assets/logos/markets/aapl.svg",
+	MSFT: "/assets/logos/markets/msft.svg",
+	NVDA: "/assets/logos/markets/nvda.svg",
+	AMZN: "/assets/logos/markets/amzn.svg",
+	GOOGL: "/assets/logos/markets/googl.svg",
+	META: "/assets/logos/markets/meta.svg",
+	TSLA: "/assets/logos/markets/tsla.svg",
+	NFLX: "/assets/logos/markets/nflx.svg",
+	COIN: "/assets/logos/markets/coin.svg",
+	PLTR: "/assets/logos/markets/pltr.svg",
+	HOOD: "/assets/logos/markets/hood.svg",
+	ABNB: "/assets/logos/markets/abnb.svg",
+	RKLB: "/assets/logos/markets/rklb.svg",
+	ORCL: "/assets/logos/markets/orcl.svg",
+	IBM: "/assets/logos/markets/ibm.svg",
+	SPY: "/assets/logos/markets/ssga.svg",
+	QQQ: "/assets/logos/markets/invesco.svg",
+	IWM: "/assets/logos/markets/ishares.svg",
+	DIA: "/assets/logos/markets/ssga.svg",
+	GLD: "/assets/logos/markets/ssga.svg",
+};
 
 function stock(
 	ticker: string,
@@ -29,6 +53,7 @@ function stock(
 		symbol: `s${ticker}`,
 		name,
 		category: "Stock",
+		logoSrc: MARKET_LOGOS[ticker],
 		pythFeedId,
 		pythBetaFeedId,
 		initialMarginBps,
@@ -52,6 +77,7 @@ function fund(
 		symbol: `s${ticker}`,
 		name,
 		category,
+		logoSrc: MARKET_LOGOS[ticker],
 		pythFeedId,
 		pythBetaFeedId,
 		initialMarginBps,

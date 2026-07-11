@@ -30,7 +30,7 @@ stellar contract build --manifest-path contracts/Cargo.toml --out-dir contracts/
 The application defaults to this Stellar Testnet contract:
 
 ```text
-CCJXWUAAGQEBBIAS7VBVZ2QQRHSUZIAXWP7YDHGEHK5KEB4XFBP5XJEI
+CC23XANUQKUXAU3ADPA3WMMRYHJTV6JPACSUY3JLP75MRATPFU5T3O6V
 ```
 
 `scripts/configure-testnet.sh` registers the supported collateral and market

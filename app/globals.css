@@ -3112,7 +3112,19 @@ body.menu-open .mobile-menu .panel {
 .asset-mark-md { width: 2.15rem; height: 2.15rem; }
 .asset-mark-lg { width: 2.8rem; height: 2.8rem; }
 .asset-mark-stellar { background: #fff; }
-.asset-mark-apple { background: #fff; }
+.asset-mark-market { background: #fff; }
+.asset-mark-market img { padding: 10%; }
+.asset-mark-market.asset-mark-sm img { padding: 7%; }
+.asset-mark-msft img,
+.asset-mark-amzn img,
+.asset-mark-rklb img,
+.asset-mark-orcl img,
+.asset-mark-ibm img,
+.asset-mark-spy img,
+.asset-mark-dia img,
+.asset-mark-gld img,
+.asset-mark-qqq img,
+.asset-mark-iwm img { padding: 5%; }
 .asset-mark-ticker { color: #15201b; font-size: 0.61rem; font-weight: 800; letter-spacing: 0; }
 .asset-mark-md.asset-mark-ticker { font-size: 0.7rem; }
 .mint-review { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 1rem 0; }

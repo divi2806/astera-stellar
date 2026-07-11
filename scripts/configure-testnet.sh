@@ -5,7 +5,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CONTRACT_ID="${ASTERA_TESTNET_CONTRACT_ID:-CCJXWUAAGQEBBIAS7VBVZ2QQRHSUZIAXWP7YDHGEHK5KEB4XFBP5XJEI}"
+CONTRACT_ID="${ASTERA_TESTNET_CONTRACT_ID:-CC23XANUQKUXAU3ADPA3WMMRYHJTV6JPACSUY3JLP75MRATPFU5T3O6V}"
 SOURCE_ACCOUNT="${STELLAR_TESTNET_IDENTITY:-astera-testnet-admin}"
 XLM_SAC="CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
 USDC_SAC="CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
@@ -99,9 +99,27 @@ for (const [kind, target, id] of feeds) {
 }
 NODE
   if [[ "$kind" == "collateral" ]]; then
-    invoke update_collateral_price --token "$target" --price_e8 "$price" --confidence_e8 "$confidence" --published_at "$published" >/dev/null
+    current=0
+    if current_payload="$(stellar contract invoke --id "$CONTRACT_ID" --source-account "$SOURCE_ACCOUNT" --network testnet -- collateral_price --token "$target" 2>/dev/null)"; then
+      current="$(printf '%s' "$current_payload" | sed -n 's/.*"published_at":\([0-9][0-9]*\).*/\1/p')"
+      current="${current:-0}"
+    fi
+    if (( published > current )); then
+      invoke update_collateral_price --token "$target" --price_e8 "$price" --confidence_e8 "$confidence" --published_at "$published" >/dev/null
+    else
+      echo "Skipping unchanged collateral price for $target"
+    fi
   else
-    invoke update_market_price --asset "$target" --price_e8 "$price" --confidence_e8 "$confidence" --published_at "$published" >/dev/null
+    current=0
+    if current_payload="$(stellar contract invoke --id "$CONTRACT_ID" --source-account "$SOURCE_ACCOUNT" --network testnet -- market_price --asset "$target" 2>/dev/null)"; then
+      current="$(printf '%s' "$current_payload" | sed -n 's/.*"published_at":\([0-9][0-9]*\).*/\1/p')"
+      current="${current:-0}"
+    fi
+    if (( published > current )); then
+      invoke update_market_price --asset "$target" --price_e8 "$price" --confidence_e8 "$confidence" --published_at "$published" >/dev/null
+    else
+      echo "Skipping unchanged market price for $target"
+    fi
   fi
 done
 

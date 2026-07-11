@@ -17,6 +17,7 @@ const SYNTH_SCALE: i128 = 100_000_000;
 const LIQUIDATION_HF_BPS: i128 = 11_000;
 const LIQUIDATION_BONUS_BPS: i128 = 10_800;
 const MAX_SKEW_BUFFER_BPS: i128 = 800;
+const MAX_ORACLE_FUTURE_SECONDS: u64 = 60;
 
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
@@ -40,6 +41,10 @@ pub enum ProtocolError {
     SessionInactive = 16,
     SessionExpired = 17,
     SessionLimitExceeded = 18,
+    PriceTimestampInFuture = 19,
+    PriceTimestampNotMonotonic = 20,
+    AgentCreditOvercommitted = 21,
+    InvalidRiskLevel = 22,
 }
 
 #[contracttype]
@@ -112,6 +117,7 @@ enum DataKey {
     Debt(Address, Address),
     Liquidity(Address),
     SessionCount(Address),
+    ReservedAgentCredit(Address),
     Session(Address, u32),
 }
 
@@ -245,21 +251,21 @@ impl AsteraProtocol {
     ) -> Result<(), ProtocolError> {
         require_oracle(&env)?;
         let collateral = collateral_config(&env, &token)?;
-        validate_price(
-            &PricePoint {
-                price_e8,
-                confidence_e8,
-                published_at,
-            },
-            collateral.max_confidence_bps,
+        let price = PricePoint {
+            price_e8,
+            confidence_e8,
+            published_at,
+        };
+        validate_price(&price, collateral.max_confidence_bps)?;
+        let key = DataKey::CollateralPrice(token.clone());
+        validate_oracle_update(
+            &env,
+            &price,
+            env.storage().persistent().get::<_, PricePoint>(&key),
         )?;
         env.storage().persistent().set(
-            &DataKey::CollateralPrice(token),
-            &PricePoint {
-                price_e8,
-                confidence_e8,
-                published_at,
-            },
+            &key,
+            &price,
         );
         Ok(())
     }
@@ -274,21 +280,21 @@ impl AsteraProtocol {
     ) -> Result<(), ProtocolError> {
         require_oracle(&env)?;
         let market = market_config(&env, &asset)?;
-        validate_price(
-            &PricePoint {
-                price_e8,
-                confidence_e8,
-                published_at,
-            },
-            market.max_confidence_bps,
+        let price = PricePoint {
+            price_e8,
+            confidence_e8,
+            published_at,
+        };
+        validate_price(&price, market.max_confidence_bps)?;
+        let key = DataKey::MarketPrice(asset.clone());
+        validate_oracle_update(
+            &env,
+            &price,
+            env.storage().persistent().get::<_, PricePoint>(&key),
         )?;
         env.storage().persistent().set(
-            &DataKey::MarketPrice(asset),
-            &PricePoint {
-                price_e8,
-                confidence_e8,
-                published_at,
-            },
+            &key,
+            &price,
         );
         Ok(())
     }
@@ -645,12 +651,21 @@ impl AsteraProtocol {
         owner.require_auth_for_args(
             (agent.clone(), limit_e8, risk_level, expires_at).into_val(&env),
         );
+        if risk_level == 0 || risk_level > 3 {
+            return Err(ProtocolError::InvalidRiskLevel);
+        }
         if expires_at <= env.ledger().timestamp() {
             return Err(ProtocolError::InvalidConfig);
         }
         let risk = risk_for(&env, &owner)?;
-        if limit_e8 > risk.available_borrow_e8 {
-            return Err(ProtocolError::BorrowCapacityExceeded);
+        let reserved_key = DataKey::ReservedAgentCredit(owner.clone());
+        let reserved = env
+            .storage()
+            .persistent()
+            .get::<_, i128>(&reserved_key)
+            .unwrap_or(0);
+        if reserved + limit_e8 > risk.available_borrow_e8 {
+            return Err(ProtocolError::AgentCreditOvercommitted);
         }
         let count = env
             .storage()
@@ -672,6 +687,9 @@ impl AsteraProtocol {
             .set(&DataKey::Session(owner.clone(), count), &session);
         env.storage()
             .persistent()
+            .set(&reserved_key, &(reserved + limit_e8));
+        env.storage()
+            .persistent()
             .set(&DataKey::SessionCount(owner), &count);
         Ok(count)
     }
@@ -687,7 +705,7 @@ impl AsteraProtocol {
     ) -> Result<(), ProtocolError> {
         assert_positive(amount_e8)?;
         agent.require_auth_for_args((owner.clone(), session_id, amount_e8).into_val(&env));
-        let key = DataKey::Session(owner, session_id);
+        let key = DataKey::Session(owner.clone(), session_id);
         let mut session = env
             .storage()
             .persistent()
@@ -716,14 +734,26 @@ impl AsteraProtocol {
         session_id: u32,
     ) -> Result<(), ProtocolError> {
         owner.require_auth_for_args((session_id,).into_val(&env));
-        let key = DataKey::Session(owner, session_id);
+        let key = DataKey::Session(owner.clone(), session_id);
         let mut session = env
             .storage()
             .persistent()
             .get::<_, AgentSession>(&key)
             .ok_or(ProtocolError::SessionNotFound)?;
-        session.active = false;
-        env.storage().persistent().set(&key, &session);
+        if session.active {
+            let reserved_key = DataKey::ReservedAgentCredit(owner.clone());
+            let reserved = env
+                .storage()
+                .persistent()
+                .get::<_, i128>(&reserved_key)
+                .unwrap_or(0);
+            let unused_credit = session.limit_e8 - session.used_e8;
+            env.storage()
+                .persistent()
+                .set(&reserved_key, &(reserved - unused_credit).max(0));
+            session.active = false;
+            env.storage().persistent().set(&key, &session);
+        }
         Ok(())
     }
 
@@ -736,6 +766,20 @@ impl AsteraProtocol {
             .persistent()
             .get::<_, AgentSession>(&DataKey::Session(owner, session_id))
             .ok_or(ProtocolError::SessionNotFound)
+    }
+
+    pub fn agent_session_count(env: Env, owner: Address) -> u32 {
+        env.storage()
+            .persistent()
+            .get::<_, u32>(&DataKey::SessionCount(owner))
+            .unwrap_or(0)
+    }
+
+    pub fn agent_credit_reserved(env: Env, owner: Address) -> i128 {
+        env.storage()
+            .persistent()
+            .get::<_, i128>(&DataKey::ReservedAgentCredit(owner))
+            .unwrap_or(0)
     }
 }
 
@@ -787,6 +831,22 @@ fn validate_price(price: &PricePoint, max_confidence_bps: u32) -> Result<(), Pro
     }
     if price.confidence_e8 * BPS / price.price_e8 > max_confidence_bps as i128 {
         return Err(ProtocolError::PriceConfidenceTooWide);
+    }
+    Ok(())
+}
+
+fn validate_oracle_update(
+    env: &Env,
+    price: &PricePoint,
+    previous: Option<PricePoint>,
+) -> Result<(), ProtocolError> {
+    if price.published_at > env.ledger().timestamp() + MAX_ORACLE_FUTURE_SECONDS {
+        return Err(ProtocolError::PriceTimestampInFuture);
+    }
+    if let Some(previous) = previous {
+        if price.published_at <= previous.published_at {
+            return Err(ProtocolError::PriceTimestampNotMonotonic);
+        }
     }
     Ok(())
 }
@@ -944,7 +1004,15 @@ fn risk_for(env: &Env, user: &Address) -> Result<AccountRisk, ProtocolError> {
     } else {
         total_support * BPS / total_required
     };
-    let available_borrow_e8 = (borrow_capacity_e8 - debt_e8).max(0);
+    // Debt must fit both the market LTV and the health-factor floor. Returning
+    // the smaller of these limits keeps UI quotes and delegated credit budgets
+    // aligned with the check enforced by `borrow`.
+    let health_limited_debt_e8 =
+        ((cash_collateral_e8 + borrow_capacity_e8) * BPS / LIQUIDATION_HF_BPS
+            - initial_margin_required_e8)
+            .max(0);
+    let max_debt_e8 = borrow_capacity_e8.min(health_limited_debt_e8);
+    let available_borrow_e8 = (max_debt_e8 - debt_e8).max(0);
 
     Ok(AccountRisk {
         cash_collateral_e8,

@@ -106,8 +106,9 @@ function LogoMark({ ticker, size = "md" }: { ticker: string; size?: "sm" | "md" 
 	if (ticker === "USDC") {
 		return <span className={className}><img src="/assets/logos/usdc.svg" alt="" /></span>;
 	}
-	if (ticker === "AAPL") {
-		return <span className={`${className} asset-mark-apple`}><img src="/assets/logos/apple.svg" alt="" /></span>;
+	const market = MARKET_BY_TICKER[ticker];
+	if (market) {
+		return <span className={`${className} asset-mark-market asset-mark-${ticker.toLowerCase()}`}><img src={market.logoSrc} alt="" /></span>;
 	}
 	return <span className={`${className} asset-mark-ticker`}>{ticker.slice(0, 2)}</span>;
 }

@@ -115,6 +115,22 @@ fn borrowing_above_the_market_ltv_fails() {
 }
 
 #[test]
+fn available_borrow_reserves_the_health_floor() {
+    let f = fixture();
+    fund_pool(&f, 5_000 * E7);
+    f.protocol.deposit(&f.user, &f.usdc.address, &(10_000 * E7));
+    f.protocol
+        .mint(&f.user, &Symbol::new(&f.env, "sAAPL"), &(30 * E8));
+    let risk = f.protocol.account_risk(&f.user);
+    assert!(risk.available_borrow_e8 < risk.borrow_capacity_e8);
+    // $3,000 is below the 55% market LTV but would break the 1.10x HF floor.
+    assert!(f
+        .protocol
+        .try_borrow(&f.user, &f.usdc.address, &(3_000 * E7))
+        .is_err());
+}
+
+#[test]
 fn stale_oracle_prices_block_new_risk() {
     let f = fixture();
     f.env
@@ -123,6 +139,29 @@ fn stale_oracle_prices_block_new_risk() {
     assert!(f
         .protocol
         .try_deposit(&f.user, &f.usdc.address, &(1_000 * E7))
+        .is_err());
+}
+
+#[test]
+fn oracle_updates_reject_replays_and_future_timestamps() {
+    let f = fixture();
+    assert!(f
+        .protocol
+        .try_update_market_price(
+            &Symbol::new(&f.env, "sAAPL"),
+            &(201 * E8),
+            &(50_000i128),
+            &1_000_000,
+        )
+        .is_err());
+    assert!(f
+        .protocol
+        .try_update_market_price(
+            &Symbol::new(&f.env, "sAAPL"),
+            &(201 * E8),
+            &(50_000i128),
+            &1_000_061,
+        )
         .is_err());
 }
 
@@ -145,12 +184,12 @@ fn liquidator_can_take_a_discounted_vault_position_after_health_breaks() {
     f.protocol.borrow(&f.user, &f.usdc.address, &(2_500 * E7));
     // A severe XLM and equity drawdown breaks the margin health factor.
     f.protocol
-        .update_collateral_price(&f.xlm.address, &(4_000_000i128), &(10_000i128), &1_000_000);
+        .update_collateral_price(&f.xlm.address, &(4_000_000i128), &(10_000i128), &1_000_001);
     f.protocol.update_market_price(
         &Symbol::new(&f.env, "sAAPL"),
         &(60 * E8),
         &(10_000i128),
-        &1_000_000,
+        &1_000_001,
     );
     let risk = f.protocol.account_risk(&f.user);
     assert!(risk.health_factor_bps < LIQUIDATION_HF_BPS);
@@ -179,6 +218,11 @@ fn agent_session_is_bounded_and_revocable() {
     let id = f
         .protocol
         .create_agent_session(&f.user, &agent, &(500 * E8), &1, &(1_500_000u64));
+    assert_eq!(f.protocol.agent_credit_reserved(&f.user), 500 * E8);
+    assert!(f
+        .protocol
+        .try_create_agent_session(&f.user, &Address::generate(&f.env), &(2_500 * E8), &1, &(1_500_000u64))
+        .is_err());
     f.protocol
         .consume_agent_credit(&f.user, &id, &agent, &(125 * E8));
     assert!(f
@@ -186,6 +230,8 @@ fn agent_session_is_bounded_and_revocable() {
         .try_consume_agent_credit(&f.user, &id, &agent, &(376 * E8))
         .is_err());
     f.protocol.revoke_agent_session(&f.user, &id);
+    assert_eq!(f.protocol.agent_credit_reserved(&f.user), 125 * E8);
+    assert_eq!(f.protocol.agent_session_count(&f.user), 1);
     assert!(f
         .protocol
         .try_consume_agent_credit(&f.user, &id, &agent, &(1 * E8))

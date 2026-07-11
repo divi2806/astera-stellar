@@ -15,7 +15,7 @@ export const STELLAR_TESTNET_RPC = "https://soroban-testnet.stellar.org";
 export const STELLAR_TESTNET_PASSPHRASE = Networks.TESTNET;
 export const ASTERA_TESTNET_CONTRACT_ID =
 	process.env.NEXT_PUBLIC_ASTERA_TESTNET_CONTRACT_ID ??
-	"CCJXWUAAGQEBBIAS7VBVZ2QQRHSUZIAXWP7YDHGEHK5KEB4XFBP5XJEI";
+	"CC23XANUQKUXAU3ADPA3WMMRYHJTV6JPACSUY3JLP75MRATPFU5T3O6V";
 export const XLM_SAC = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 export const USDC_SAC = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
 
@@ -32,6 +32,16 @@ export type AsteraAccountRisk = {
 	debt_e8?: bigint;
 	available_borrow_e8?: bigint;
 	health_factor_bps?: bigint;
+};
+
+export type AsteraAgentSession = {
+	owner: string;
+	agent: string;
+	limit_e8: bigint;
+	used_e8: bigint;
+	risk_level: number;
+	expires_at: bigint;
+	active: boolean;
 };
 
 export async function connectFreighter(): Promise<WalletState> {
